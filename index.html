@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List Planner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* Reset default margins and ensure box-sizing */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Body styles for vintage paper look */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f4e8c1; /* Creamy beige */
+            color: #4a3728; /* Dark brown text */
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* Navigation styles */
+        #nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        #nav button {
+            background-color: #8b7b5e; /* Muted brown */
+            color: #f4e8c1; /* Light beige text */
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #nav button:hover {
+            background-color: #6d5c43; /* Darker brown on hover */
+        }
+
+        /* Section container */
+        .section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff8e1; /* Off-white for aged paper */
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(74, 55, 40, 0.2); /* Subtle brown shadow */
+        }
+
+        /* Headings */
+        h1, h2, h3, h4 {
+            color: #6b4e31; /* Warm brown */
+        }
+
+        /* Home section */
+        #home {
+            text-align: center;
+        }
+
+        /* To-Do input and button */
+        #todo input {
+            padding: 5px;
+            width: 200px;
+            background-color: #f4e8c1; /* Matching input background */
+            border: 1px solid #8b7b5e;
+            border-radius: 4px;
+        }
+
+        #todo button {
+            background-color: #8b7b5e; /* Muted brown */
+            color: #f4e8c1; /* Light beige text */
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #todo ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* Quotes section */
+        #quotes p {
+            font-style: italic;
+            margin: 10px 0;
+            color: #4a3728; /* Dark brown */
+        }
+
+        /* Table styles */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #a68a64; /* Faded brown */
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #8b7b5e; /* Muted brown */
+            color: #f4e8c1; /* Light beige text */
+        }
+
+        /* Goals and To-Do lists */
+        #goals ul, #todos ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        /* Notes textarea */
+        #notes textarea {
+            width: 100%;
+            height: 100px;
+            background-color: #f4e8c1; /* Matching background */
+            border: 1px solid #8b7b5e;
+            border-radius: 4px;
+        }
+
+        /* Calendar table */
+        #calendar table td {
+            height: 100px;
+            vertical-align: top;
+        }
+
+        #calendar table td textarea {
+            width: 90%;
+            height: 80px;
+            background-color: #f4e8c1; /* Matching background */
+            border: 1px solid #8b7b5e;
+            border-radius: 4px;
+        }
+
+        /* Weekly planner day sections */
+        #weekly .day {
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f0e4d7; /* Darker beige */
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div id="nav">
+        <button onclick="showSection('home')">Home</button>
+        <button onclick="showSection('daily')">Daily</button>
+        <button onclick="showSection('weekly')">Weekly</button>
+        <button onclick="showSection('monthly'); generateMonthlyCalendar();">Monthly</button>
+    </div>
+
+    <div id="home" class="section">
+        <h1>Welcome to To-Do List Planner</h1>
+        <div id="todo">
+            <h2>To-Do List</h2>
+            <input type="text" id="todoInput" placeholder="Enter task...">
+            <button onclick="addTodo()">Add</button>
+            <ul id="todoList"></ul>
+        </div>
+        <div id="quotes">
+            <h2>Motivational Quotes</h2>
+            <p>“You have to believe in yourself when no one else does.”</p>
+            <p>“Dreams don't work unless you do.”</p>
+            <p>“Change brings opportunity.”</p>
+            <p>“Motivation will almost always beat mere talent.”</p>
+            <p>“Keep your face always toward the sunshine—and shadows will fall behind you.”</p>
+        </div>
+    </div>
+
+    <div id="daily" class="section" style="display:none;">
+        <h1>Daily Planner</h1>
+        <label for="dailyDate">Date:</label>
+        <input type="date" id="dailyDate">
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Activity</th>
+                    <th>Done</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>4:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>5:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>6:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>7:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>8:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>9:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>10:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>11:00 AM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>12:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>1:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>2:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>3:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>4:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>5:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>6:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>7:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>8:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>9:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+                <tr><td>10:00 PM</td><td><input type="text"></td><td><input type="checkbox"></td></tr>
+            </tbody>
+        </table>
+        <div id="goals">
+            <h2>Today's Goal</h2>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+        </div>
+        <div id="todos">
+            <h2>To-Do Lists</h2>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+        </div>
+        <div id="notes">
+            <h2>Notes</h2>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <div id="weekly" class="section" style="display:none;">
+        <h1>Weekly Planner</h1>
+        <div class="day">
+            <h3>Sunday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Monday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Tuesday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Wednesday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Thursday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Friday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+        <div class="day">
+            <h3>Saturday</h3>
+            <h4>Goals</h4>
+            <ul>
+                <li><input type="text"></li>
+                <li><input type="text"></li>
+            </ul>
+            <h4>To-Do</h4>
+            <ul>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+                <li><input type="checkbox"> <input type="text"></li>
+            </ul>
+            <h4>Notes</h4>
+            <textarea></textarea>
+        </div>
+    </div>
+
+    <div id="monthly" class="section" style="display:none;">
+        <h1>Monthly Planner</h1>
+        <div id="calendar"></div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(function(section) {
+                section.style.display = 'none';
+            });
+            document.getElementById(id).style.display = 'block';
+            if (id === 'monthly') {
+                generateMonthlyCalendar();
+            }
+        }
+
+        function addTodo() {
+            var input = document.getElementById('todoInput');
+            if (input.value.trim() === '') return;
+            var li = document.createElement('li');
+            li.innerHTML = '<input type="checkbox"> ' + input.value;
+            document.getElementById('todoList').appendChild(li);
+            input.value = '';
+        }
+
+        function generateMonthlyCalendar() {
+            var calendar = document.getElementById('calendar');
+            calendar.innerHTML = '';
+            var now = new Date();
+            var month = now.getMonth();
+            var year = now.getFullYear();
+            var firstDay = new Date(year, month, 1);
+            var startingDay = firstDay.getDay();
+            var monthLength = new Date(year, month + 1, 0).getDate();
+
+            var table = document.createElement('table');
+            var header = document.createElement('tr');
+            ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(function(day) {
+                var th = document.createElement('th');
+                th.textContent = day;
+                header.appendChild(th);
+            });
+            table.appendChild(header);
+
+            var day = 1;
+            for (var i = 0; i < 6; i++) {
+                var tr = document.createElement('tr');
+                for (var j = 0; j < 7; j++) {
+                    var td = document.createElement('td');
+                    if (i === 0 && j < startingDay) {
+                        td.textContent = '';
+                    } else if (day > monthLength) {
+                        td.textContent = '';
+                    } else {
+                        td.innerHTML = day + '<br><textarea rows="3" cols="10"></textarea>';
+                        day++;
+                    }
+                    tr.appendChild(td);
+                }
+                table.appendChild(tr);
+                if (day > monthLength) break;
+            }
+            calendar.appendChild(table);
+        }
+    </script>
+</body>
+</html>
